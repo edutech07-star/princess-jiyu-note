@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  background-color: #f0fff4;
+  color: #1a3a0a;
+}
+
+/* 스크롤바 */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #dcfce7; }
+::-webkit-scrollbar-thumb { background: #7FD14B; border-radius: 10px; }
+
+/* 위시코어 카드 */
+.wish-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 2px solid rgba(127, 209, 75, 0.4);
+  box-shadow: 0 4px 32px rgba(127,209,75,0.15), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+/* 별 반짝임 */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.3) rotate(20deg); }
+}
+@keyframes twinkle2 {
+  0%, 100% { opacity: 0.5; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+.twinkle { animation: twinkle 2.2s ease-in-out infinite; }
+.twinkle-delay { animation: twinkle2 2.8s ease-in-out 0.8s infinite; }
+.twinkle-delay2 { animation: twinkle 3s ease-in-out 1.5s infinite; }
+.float { animation: float 3s ease-in-out infinite; }
+.float-delay { animation: float 3.5s ease-in-out 1s infinite; }
+
+/* 페이드인 */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fadeInUp 0.45s ease-out forwards; }
+
+/* shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #bbf7d0 25%, #7FD14B 50%, #bbf7d0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* 연두 글로우 버튼 */
+.wish-btn {
+  background: linear-gradient(135deg, #7FD14B, #a3e635, #7FD14B);
+  border: 2px solid rgba(127,209,75,0.6);
+  box-shadow: 0 4px 20px rgba(127,209,75,0.45);
+  color: #fff;
+  font-weight: 900;
+}
+.wish-btn:hover {
+  box-shadow: 0 6px 30px rgba(127,209,75,0.65);
+  transform: scale(1.05);
+}
+
+/* 그라디언트 텍스트 */
+.green-title {
+  background: linear-gradient(135deg, #3d8b1a, #7FD14B, #a3e635, #5cb81a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.no-drag { -webkit-user-drag: none; user-select: none; }
