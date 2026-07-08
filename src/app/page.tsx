@@ -42,6 +42,18 @@ function WishcoreDecor() {
     { x: 42, y: 96, size: 28, flip: false, cls: 'float-delay', op: 0.18 },
     { x: 52, y: 96, size: 28, flip: true,  cls: 'float',       op: 0.18 },
   ];
+  // 누끼 딴 별 캐릭터 마스코트 — 곳곳에 작은 크기로 배치
+  const mascots = [
+    { x: 5,  y: 24, size: 80, flip: false, cls: 'float',       op: 0.9,  rot: -8 },
+    { x: 86, y: 20, size: 72, flip: true,  cls: 'float-delay', op: 0.85, rot: 10 },
+    { x: 3,  y: 46, size: 62, flip: false, cls: 'float-delay', op: 0.8,  rot: 6  },
+    { x: 88, y: 44, size: 78, flip: true,  cls: 'float',       op: 0.85, rot: -6 },
+    { x: 8,  y: 70, size: 68, flip: false, cls: 'float',       op: 0.8,  rot: 12 },
+    { x: 85, y: 68, size: 58, flip: true,  cls: 'float-delay', op: 0.75, rot: -10 },
+    { x: 13, y: 88, size: 74, flip: false, cls: 'float-delay', op: 0.85, rot: -5 },
+    { x: 81, y: 90, size: 64, flip: true,  cls: 'float',       op: 0.8,  rot: 8  },
+    { x: 45, y: 92, size: 56, flip: false, cls: 'float',       op: 0.7,  rot: 0  },
+  ];
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
       {/* 연두 광원 */}
@@ -67,6 +79,18 @@ function WishcoreDecor() {
           🪽
         </span>
       ))}
+
+      {/* 별 캐릭터 마스코트 (누끼) */}
+      {mascots.map((m, i) => (
+        <img key={i} src="/star-mascot.png" alt="" aria-hidden
+          className={`absolute select-none ${m.cls}`}
+          style={{
+            left: `${m.x}%`, top: `${m.y}%`, width: `${m.size}px`, height: 'auto',
+            opacity: m.op,
+            transform: `${m.flip ? 'scaleX(-1) ' : ''}rotate(${m.rot}deg)`,
+            filter: 'drop-shadow(0 2px 6px rgba(127,209,75,0.35))',
+          }} />
+      ))}
     </div>
   );
 }
@@ -74,7 +98,7 @@ function WishcoreDecor() {
 export default function Home() {
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [uploadedImage, setUploadedImage] = useState<File | null>(null);
-  const [problemCount, setProblemCount] = useState<number>(5);
+  const [problemCount, setProblemCount] = useState<number>(1);
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -120,7 +144,7 @@ export default function Home() {
         {/* 살짝 연두 틴트 오버레이 */}
         <div className="absolute inset-0" style={{ background: 'rgba(187,247,208,0.08)' }} />
         {/* 타이틀 */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <div className="absolute inset-0 flex flex-col items-center justify-end pb-8 md:pb-12">
           <div className="text-center px-7 py-5 rounded-3xl"
             style={{
               background: 'rgba(255,255,255,0.55)',

@@ -9,6 +9,8 @@ export interface Problem {
   answer: string;
   explanation: string;
   type: 'multiple_choice' | 'short_answer';
+  /** 그래프·도형 등 그림이 필요한 문제의 SVG 마크업 (없으면 생략) */
+  figure?: string;
 }
 
 /** 빈칸 채우기 문제 타입 */

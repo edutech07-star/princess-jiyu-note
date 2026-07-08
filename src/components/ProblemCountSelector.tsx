@@ -5,7 +5,7 @@ interface ProblemCountSelectorProps {
   onChange: (count: number) => void;
 }
 
-const COUNT_OPTIONS = [5, 10, 15, 20] as const;
+const COUNT_OPTIONS = [1, 2, 3] as const;
 
 /** 생성할 문제 개수 선택 컴포넌트 */
 export default function ProblemCountSelector({ count, onChange }: ProblemCountSelectorProps) {

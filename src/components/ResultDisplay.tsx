@@ -14,6 +14,26 @@ const cardStyle = {
   backdropFilter: 'blur(12px)',
 };
 
+/** AI가 생성한 SVG 그림에서 스크립트·이벤트 속성을 제거해 안전하게 만듭니다 */
+function sanitizeSvg(svg: string): string {
+  return svg
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<image[\s\S]*?>/gi, '')
+    .replace(/\son\w+\s*=\s*"[^"]*"/gi, '')
+    .replace(/\son\w+\s*=\s*'[^']*'/gi, '')
+    .replace(/href\s*=\s*("|')\s*javascript:[^"']*\1/gi, '');
+}
+
+/** 문제에 딸린 그래프·도형 SVG 그림 */
+function FigureView({ svg }: { svg: string }) {
+  if (!svg || !svg.includes('<svg')) return null;
+  return (
+    <div className="mt-3 mb-1 mx-auto max-w-[260px] rounded-xl p-2"
+      style={{ background: '#fff', border: '1.5px solid rgba(127,209,75,0.3)' }}
+      dangerouslySetInnerHTML={{ __html: sanitizeSvg(svg) }} />
+  );
+}
+
 /** 분석 결과 전체 표시 컴포넌트 */
 export default function ResultDisplay({ result }: ResultDisplayProps) {
   const [problemAnswers, setProblemAnswers] = useState<Record<number, boolean>>({});
@@ -143,6 +163,7 @@ function ProblemCard({ problem, showAnswer, onToggleAnswer }: {
         </span>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium leading-relaxed" style={{ color: '#1a3a0a' }}>{problem.question}</p>
+          {problem.figure && <FigureView svg={problem.figure} />}
           {problem.options && problem.options.length > 0 && (
             <ul className="mt-2 space-y-1">
               {problem.options.map((opt, i) => (
